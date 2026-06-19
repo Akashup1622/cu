@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AeroChange is a premium, real-time currency exchange calculator with live rates tables, dynamic theme switching, and professional glassmorphic design.">
+    <meta name="keywords" content="currency converter, exchange rates, foreign exchange, forex rates, finance calculator, real-time currency">
+    <meta name="author" content="AeroChange Fintech">
+    
+    <!-- Title Tag -->
+    <title>AeroChange | Premium Real-Time Currency Converter & Exchange Rates</title>
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Linked Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Glowing Blobs for Premium Glassmorphism Look -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header / Navigation Bar -->
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo-container" id="navLogo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </div>
+                <div class="logo-text">Aero<span>Change</span></div>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link" id="linkConverter">Converter</a></li>
+                    <li><a href="#rates-table-section" class="nav-link" id="linkRates">Live Rates</a></li>
+                    <li><a href="#" class="nav-link" id="linkFeatures">Features</a></li>
+                    <li><a href="#" class="nav-link" id="linkHelp">Help</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Theme Switcher (Dark/Light) -->
+                <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+                    <i class="fa-solid fa-moon"></i>
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-badge">
+                <i class="fa-solid fa-circle-check"></i> Real-time exchange rates
+            </div>
+            <h1 class="hero-title">Global Currency Exchange,<br>Simplified in Real Time</h1>
+            <p class="hero-subtitle">Make conversions instantly across 150+ currencies with wise, transparent, and accurate bank-grade exchange rates.</p>
+        </section>
+
+        <!-- Currency Converter Card Section -->
+        <section class="converter-container">
+            <div class="converter-card">
+                <form class="converter-form" id="converterForm" novalidate>
+                    
+                    <!-- Amount Input Group -->
+                    <div class="input-group">
+                        <label for="amount" class="input-label">
+                            <i class="fa-solid fa-wallet"></i> Enter Amount
+                        </label>
+                        <div class="amount-input-wrapper">
+                            <i class="fa-solid fa-dollar-sign amount-icon"></i>
+                            <input 
+                                type="number" 
+                                id="amount" 
+                                name="amount" 
+                                class="amount-input" 
+                                value="100" 
+                                placeholder="100.00" 
+                                min="0.01" 
+                                step="any"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Currencies Select Grid -->
+                    <div class="currency-grid">
+                        
+                        <!-- From Currency -->
+                        <div class="input-group">
+                            <span class="input-label">From</span>
+                            <div class="select-wrapper">
+                                <img src="https://flagcdn.com/w40/us.png" alt="US flag" class="flag-icon" id="fromFlag">
+                                <select id="fromCurrency" class="currency-select" aria-label="Source Currency">
+                                    <!-- Populated via JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Swap Button -->
+                        <div class="swap-button-container">
+                            <button type="button" class="swap-btn" id="swapBtn" title="Swap Currencies" aria-label="Swap Currencies">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            </button>
+                        </div>
+
+                        <!-- To Currency -->
+                        <div class="input-group">
+                            <span class="input-label">To</span>
+                            <div class="select-wrapper">
+                                <img src="https://flagcdn.com/w40/in.png" alt="India flag" class="flag-icon" id="toFlag">
+                                <select id="toCurrency" class="currency-select" aria-label="Target Currency">
+                                    <!-- Populated via JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Result Container -->
+                    <div class="result-container" id="resultContainer">
+                        <div class="result-header">Converted Amount</div>
+                        <div class="result-main">
+                            <div class="result-value-container">
+                                <span class="result-value" id="resultValue">0.00</span>
+                                <span class="result-currency-code" id="resultCurrencyCode">INR</span>
+                            </div>
+                            <div class="result-rate" id="resultLabel">100 USD =</div>
+                            <div class="result-rate" id="resultRateSub">1 USD = 83.25 INR</div>
+                        </div>
+                        <div class="result-meta">
+                            <div class="result-timestamp">
+                                <i class="fa-regular fa-clock"></i> Updated: <span id="lastUpdatedTime">--:--:--</span>
+                            </div>
+                            <div class="api-status">
+                                <i class="fa-solid fa-circle"></i> Live Rates
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Submit Trigger (Secondary trigger since it does live conversion) -->
+                    <button type="submit" class="convert-btn" id="convertBtn">
+                        <span class="spinner" id="spinner"></span>
+                        <span>Convert Now</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Live Rates Section (Polishing Portfolio Feature) -->
+        <section class="rates-section" id="rates-table-section">
+            <h2 class="rates-section-title">
+                <i class="fa-solid fa-chart-line"></i> Exchange Rates for Popular Currencies (Base: <span id="ratesTableBaseCode">USD</span>)
+            </h2>
+            <div class="rates-card">
+                <div class="rates-table-wrapper">
+                    <table class="rates-table">
+                        <thead>
+                            <tr>
+                                <th>Currency</th>
+                                <th>Rate</th>
+                                <th>24h Change</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ratesTableBody">
+                            <!-- Populated via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Containers for Error Alerts -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Attractive Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </div>
+                <div class="logo-text">Aero<span>Change</span></div>
+            </div>
+            
+            <ul class="footer-links">
+                <li><a href="#" class="footer-link">Terms of Service</a></li>
+                <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                <li><a href="#" class="footer-link">Cookie Preferences</a></li>
+                <li><a href="#" class="footer-link">Contact Support</a></li>
+            </ul>
+
+            <div class="social-links">
+                <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+
+            <p class="copyright">Copyright &copy; 2026 AeroChange. All rights reserved. Rates are for informational purposes only.</p>
+        </div>
+    </footer>
+
+    <!-- Linked Controller script -->
+    <script src="app.js"></script>
+
+</body>
+</html>
